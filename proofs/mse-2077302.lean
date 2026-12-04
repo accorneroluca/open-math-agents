@@ -4,76 +4,47 @@ import Mathlib.Tactic.NormNum
 
 open OMA.S_mse_2077302 MeasureTheory Set
 
-private noncomputable def sellerValue (w : ℝ) : ℝ :=
-  if w = 0 ∨ w = 1 then 2 else 0
-
-private noncomputable def seller (w : ℝ) : Option ℝ := some (sellerValue w)
-
-private noncomputable def buyer (v : ℝ) : Option ℝ :=
-  if v = 2 then some 0 else none
-
-private lemma seller_bounds (w : ℝ) : 0 ≤ sellerValue w ∧ sellerValue w ≤ 2 := by
-  unfold sellerValue
-  split <;> norm_num
-
-private lemma seller_objective (x w : ℝ) : Gs 2 4 1 buyer x w = 0 := by
-  unfold Gs
-  rw [intervalIntegral.integral_zero_ae, mul_zero]
-  filter_upwards [volume.ae_ne (2 : ℝ)] with v hv _
-  simp [buyer, hv]
-
-private lemma buyer_objective {y v : ℝ} (hy : 0 ≤ y) (hv : v ≤ 2) :
-    Gc 1 4 1 seller y v = 0 := by
-  unfold Gc
-  rw [intervalIntegral.integral_zero_ae, mul_zero]
-  filter_upwards with w _
-  have hpayoff : sellerValue w + v - 4 - y ≤ 0 := by
-    linarith [(seller_bounds w).2]
-  simp [seller, max_eq_right hpayoff]
-
-private lemma seller_feasible {w : ℝ} (hw : w ∈ Icc (0 : ℝ) 1) :
-    FeasibleX 2 4 1 buyer w := by
-  refine ⟨2, by norm_num, 2, by norm_num, 0, by simp [buyer], by norm_num, ?_⟩
-  linarith [hw.2]
-
-private lemma buyer_feasible {v : ℝ} (hv : v ≤ 2) :
-    FeasibleY 1 4 1 seller v ↔ v = 2 := by
-  constructor
-  · rintro ⟨y, hy, w, _, x, hx, _, hupper⟩
-    have hx' : sellerValue w = x := by simpa [seller] using hx
-    linarith [(seller_bounds w).2]
-  · rintro rfl
-    refine ⟨0, by norm_num, 0, by norm_num, 2, ?_, by norm_num, by norm_num⟩
-    simp [seller, sellerValue]
-
-private lemma counterexample_solution : IsSolution 2 1 4 1 seller buyer := by
-  constructor
-  · intro w hw
-    constructor
-    · exact fun h => (h (seller_feasible hw)).elim
-    · intro _
-      refine ⟨sellerValue w, (seller_bounds w).1, rfl, fun x _ => ?_⟩
-      rw [seller_objective, seller_objective]
-  · intro v hv
-    have hfeas := buyer_feasible hv.2
-    constructor
-    · intro h
-      exact if_neg (fun he => h (hfeas.mpr he))
-    · intro h
-      refine ⟨0, le_rfl, if_pos (hfeas.mp h), fun y hy => ?_⟩
-      rw [buyer_objective hy hv.2, buyer_objective le_rfl hv.2]
-
+-- @julianibarz used a buyer active at a single point to make the seller objective
+-- zero. An interior seller spike then violates midpoint convexity.
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mse_2077302.main) := by
-  intro h
-  obtain ⟨a, b, c, d, hs, _⟩ := h 2 1 4 1 (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) seller buyer counterexample_solution
-  have hzero := hs 0 (by norm_num) (sellerValue 0) rfl
-  have hone := hs 1 (by norm_num) (sellerValue 1) rfl
-  have hmid := hs (1 / 2) (by norm_num) (sellerValue (1 / 2)) rfl
-  norm_num [sellerValue] at hzero hone hmid
-  have affine_value {z : ℝ} (hz : 2 = max z 0) : z = 2 := by
-    rcases le_total 0 z with hpos | hneg
-    · rwa [max_eq_left hpos, eq_comm] at hz
-    · rw [max_eq_right hneg] at hz
-      norm_num at hz
-  linarith [affine_value hzero, affine_value hone]
+  intro claim
+  let s (w : ℝ) : ℝ := if w = 1 then 4 else 0
+  let b (v : ℝ) : Option ℝ := if v = 4 then some 0 else none
+  have bounds (w) : 0 ≤ s w ∧ s w ≤ 4 := by dsimp [s]; split <;> norm_num
+  have gs (x w) : Gs 4 8 2 b x w = 0 := by
+    unfold Gs
+    rw [intervalIntegral.integral_zero_ae, mul_zero]
+    filter_upwards [volume.ae_ne (4 : ℝ)] with v hv _
+    simp [b, hv]
+  have gc {y v : ℝ} (hy : 0 ≤ y) (hv : v ≤ 4) :
+      Gc 2 8 2 (fun w => some (s w)) y v = 0 := by
+    unfold Gc
+    rw [intervalIntegral.integral_zero_ae, mul_zero]
+    filter_upwards with w _
+    simp [max_eq_right (show s w + v - 8 - y ≤ 0 by linarith [(bounds w).2])]
+  have sol : IsSolution 4 2 8 2 (fun w => some (s w)) b := by
+    constructor
+    · intro w hw
+      have hf : FeasibleX 4 8 2 b w :=
+        ⟨4, by norm_num, 4, by norm_num, 0, by simp [b], by norm_num, by linarith [hw.2]⟩
+      exact ⟨fun hn => (hn hf).elim, fun _ =>
+        ⟨s w, (bounds w).1, rfl, fun x _ => by rw [gs, gs]⟩⟩
+    · intro v hv
+      have hf : FeasibleY 2 8 2 (fun w => some (s w)) v ↔ v = 4 := by
+        constructor
+        · rintro ⟨y, hy, w, _, x, hx, _, hu⟩
+          cases hx
+          linarith [(bounds w).2, hv.2]
+        · rintro rfl
+          exact ⟨0, by norm_num, 1, by norm_num, 4, by simp [s], by norm_num, by norm_num⟩
+      exact ⟨fun hn => if_neg (hn ∘ hf.mpr), fun h =>
+        ⟨0, le_rfl, if_pos (hf.mp h), fun y hy => by rw [gc hy hv.2, gc le_rfl hv.2]⟩⟩
+  obtain ⟨_, _, c, d, h, _⟩ := claim 4 2 8 2 (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) _ _ sol
+  have left := h 0 (by norm_num) _ rfl
+  have mid := h 1 (by norm_num) _ rfl
+  have right := h 2 (by norm_num) _ rfl
+  have hl := (le_max_left _ _).trans left.ge
+  have hr := (le_max_left _ _).trans right.ge
+  rcases le_max_iff.mp mid.le with hm | hm <;> norm_num [s] at hl hr hm
+  linarith
