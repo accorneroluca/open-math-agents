@@ -1,0 +1,63 @@
+# Distinguishing the unitary orbit spaces of tuples of Hermitian matrices
+
+For positive integers \(n,k\), let \(X_{n,k}=A(n,k)/U(n)\) be the space in David Gao's question. The removed set is the single common-scalar segment \(\{(tI,\ldots,tI): -1\le t\le1\}\). The original post gives the cases \(k=1\) and \(n=1\). The posted answer examines an open subset. Here we retain all orbits, including the reducible ones. [Question and existing answer](https://mathoverflow.net/questions/507473/the-homotopy-type-of-the-unit-ball-of-tuples-of-self-adjoint-complex-matrices-m)
+
+**Theorem.** For fixed \(n\ge2\), the spaces for different \(k\) have different graded rational homotopy ranks, with exactly one exception: \(X_{2,1}\) and \(X_{2,2}\) are both contractible. If \(k<\ell\) and the spaces differ, some homotopy group distinguishes them in degree at most \((\ell-1)n^2-1\). The first degree where their rational homotopy ranks differ is precisely the first degree where their rational Betti numbers differ. The final section gives a finite algorithm with input \(n,k,\ell\) to compute the first distinguishing *integral* homotopy groups. Two explicit instances are \(X_{2,3}\simeq S^7\) and \(X_{3,2}\simeq S^8\).
+
+## A compact suspension model
+
+Write \(H_n\) for the real space of Hermitian matrices and \(H_n^0\) for its traceless subspace. Equip \(H_n^k\) with the Hilbert–Schmidt Euclidean norm \(|\cdot|\) and write \(\|A\|=\max_i\|A_i\|_{\rm op}\). The map \(A\mapsto (\|A\|/|A|)A\), extended by zero, is an equivariant homeomorphism of the latter norm's closed unit ball onto the Euclidean unit ball. It preserves the common-scalar line \(C\). In the orthogonal decomposition \(C\oplus W\), the complement of \(C\) in the Euclidean ball deformation retracts equivariantly onto \(S(W)\). Indeed, interpolate linearly from \(c+w\) to \(w/|w|\). Convexity keeps the path in the ball, and its \(W\)-component stays a positive multiple of \(w\).
+
+The action factors through \(G=PU(n)\), and \(W=\mathbb R^{k-1}\oplus (H_n^0)^k\) as an orthogonal representation, with trivial action on the first summand. Thus for \(n,k\ge2\),
+\[
+ X_{n,k}\simeq Q_{n,k}:=S(W)/G
+ \cong \Sigma^{k-1}Y_{n,k},\qquad Y_{n,k}=S((H_n^0)^k)/G.
+\]
+This follows from the join decomposition of the unit sphere of an orthogonal direct sum. The two quotients are compact triangulable semialgebraic spaces, as can also be seen from the trace model below. The base \(Y_{n,k}\) is path connected as the image of a path-connected sphere. In particular every \(X_{n,k}\) in this range is simply connected. Reduced and unreduced suspensions here have the same homotopy type.
+
+## Top integral homology
+
+For \(n,k\ge2\) put \(D=(k-1)n^2-1\). We claim
+\[
+ H_D(Q_{n,k};\mathbb Z)=\mathbb Z,\qquad
+ H_j(Q_{n,k};\mathbb Z)=0\quad(j>D)
+\]
+whenever \((n,k)\ne(2,2)\).
+
+A tuple is irreducible when its members have no proper nonzero common invariant complex subspace. On irreducible tuples \(PU(n)\) acts freely: a nonscalar commuting unitary would have a proper invariant eigenspace. Irreducibles exist by taking a diagonal matrix with distinct eigenvalues and a second Hermitian matrix with every off-diagonal entry nonzero. Subtraction of a common scalar and normalization preserve irreducibility. The irreducible portion of \(S(W)\) is open and connected. To see the latter, fix a possible invariant subspace dimension \(a\), and put \(b=n-a\). There are \(2ab\) real parameters for the complex Grassmannian, and for each subspace the tuples are block diagonal, giving \(k(a^2+b^2)\) parameters before the common trace and radius restrictions. Those two restrictions reduce the latter count by two. The reducible locus in \(S(W)\) is closed and semialgebraic, of codimension at least \(2(k-1)ab\ge2\) for each split. A path between two complementary points can be perturbed, keeping its endpoints, to avoid a Whitney stratification of this locus by transversality. 
+
+Its irreducible orbit space \(M\) is consequently a connected smooth manifold of dimension \((kn^2-2)-(n^2-1)=D\). It is orientable. The action preserves the sphere's orientation, and an orientation of the Lie algebra of \(PU(n)\) gives a consistent orientation of the orbit directions because \(PU(n)\) is connected and its adjoint action preserves orientation. These two orientations orient the quotient tangent spaces.
+
+We also need a dimension bound *after quotienting*. For any block size \(d\), the full quotient \(H_d^k/U(d)\) has dimension \((k-1)d^2+1\): the open dense irreducible stratum is a manifold of this dimension, by the principal orbit theorem, also for \(d=1\). For each split \(a+b=n\), the reducible orbits of that split type form the image of the direct-sum map from the product of the two full block quotients. The map is semialgebraic in orbit coordinates (traces add). Its image therefore has dimension at most \((k-1)(a^2+b^2)+2\). The full quotient has dimension \((k-1)n^2+1\), giving codimension at least \(2(k-1)ab-1\). Passing to the sphere in \(C^\perp\) preserves the bound: in both loci away from \(C\), the common-scalar coordinate and the positive radius split off as independent product coordinates. The finite union \(F=Q_{n,k}\setminus M\) therefore has codimension at least \(2(k-1)(n-1)-1\), which is at least three in the claimed cases.
+
+Triangulate the compact pair \((Q_{n,k},F)\) compatibly. For this closed subset of dimension at most \(D-2\), the relative sequence and the open-complement interpretation of Borel–Moore homology give
+\[
+ H_D(Q_{n,k};\mathbb Z)\cong H_D(Q_{n,k},F;\mathbb Z)
+ \cong H_D^{\rm BM}(M;\mathbb Z)\cong\mathbb Z.
+\]
+The last group is generated by the oriented fundamental class of \(M\). The quotient has dimension \(D\), so higher homology vanishes.
+
+## Small ranks
+
+For \(k=1,\ n\ge2\), the unit sphere of traceless Hermitian matrices modulo conjugation consists of the ordered eigenvalue lists of norm one and sum zero. This is a closed spherical simplex, hence contractible. For \(n=1\), the answer is the empty space when \(k=1\) and \(S^{k-2}\) up to homotopy when \(k\ge2\), by the same orthogonal retraction.
+
+For \(n=2\), \(H_2^0\cong\mathbb R^3\) and conjugation induces the standard \(SO(3)\) action. For \(k=2\), \(Y_{2,2}\) identifies with the positive semidefinite real symmetric \(2\times2\) Gram matrices of trace one, a closed disk. Two pairs with the same Gram matrix differ by an orthogonal transformation whose determinant can be corrected by a reflection fixing the span of the pair. Thus \(X_{2,2}\) is contractible. For \(k=3\), \(Y_{2,3}\) is the double of the body of positive semidefinite real \(3\times3\) Gram matrices of trace one along its boundary. In detail, the two continuous lifts take the positive square root of the Gram matrix and its product on the left by a fixed reflection. They give distinct orbits precisely for invertible Gram matrices. Compactness makes the resulting bijection from the double a homeomorphism. The body is a five-ball, so \(Y_{2,3}\cong S^5\) and \(X_{2,3}\simeq S^7\). The first integral group separating \(k=2\) and \(k=3\) at \(n=2\) is \(\pi_7\), with values \(0\) and \(\mathbb Z\). More generally \(Y_{2,k}\) is Kendall's shape space of \(k+1\) labeled landmarks in three dimensions, since centered configurations are equivariantly isometric to \((\mathbb R^3)^k\). [Kendall, Barden, Carne and Le on the homology of shape spaces](https://onlinelibrary.wiley.com/doi/10.1002/9780470317006.ch5)
+
+For \(n=3,\ k=2\), multiplication by \(i\) identifies the traceless summands with \(\mathfrak{su}(3)\). The coordinatewise exponential gives an equivariant homeomorphism between invariant neighborhoods of \(0\) and \((I,I)\). The quotient \(SU(3)^2/SU(3)\) is homeomorphic to \(S^8\) by Florentino and Lawton. Thus the local homology at the tip of the cone on \(Y_{3,2}\) is \(\mathbb Z\) in degree 8 and zero elsewhere. The cone-pair sequence implies that \(Y_{3,2}\) has the integral homology of \(S^7\). The suspension \(X_{3,2}\) is simply connected with the integral homology of \(S^8\), hence homotopy equivalent to \(S^8\) by Hurewicz and the homology Whitehead theorem. In particular, \(\pi_8\) is the first group distinguishing \(k=1\) and \(k=2\) at \(n=3\). [Florentino and Lawton, Theorem 6.9](https://arxiv.org/pdf/0807.3317#page=22)
+
+## From Betti numbers to homotopy groups
+
+For a simply connected suspension \(X=\Sigma Z\) with \(Z\) path connected and finite, write \(b_j=\dim\widetilde H_j(X;\mathbb Q)\) and \(r_i=\dim(\pi_{i+1}(X)\otimes\mathbb Q)\). The Bott–Samelson theorem computes the rational homology algebra of \(\Omega X\) as the tensor algebra on \(\widetilde H_*(Z;\mathbb Q)\). The Milnor–Moore theorem also identifies it as the enveloping algebra of the rational homotopy Lie algebra of \(\Omega X\). Taking Hilbert series and applying graded Poincaré–Birkhoff–Witt gives
+\[
+ \frac{1}{1-\sum_{i\ge1} b_{i+1}t^i}
+ =
+ \prod_{\substack{i\ge1\\i\ {\rm even}}}(1-t^i)^{-r_i}
+ \prod_{\substack{i\ge1\\i\ {\rm odd}}}(1+t^i)^{r_i}.
+\]
+On the left, the coefficient of \(t^i\) is \(b_{i+1}\) plus a function of earlier Betti numbers. On the right it is \(r_i\) plus a function of earlier ranks. This proves the claimed equality of the two first distinguishing degrees. The same identity with all terms zero applies to a contractible space. Our top-homology computation distinguishes every claimed pair in degrees at most the larger \(D\), since that degree has Betti number one for the larger noncontractible space and zero for the smaller space. [Background on rational homotopy and suspensions](https://www.math.uni-hamburg.de/home/holstein/lehre/RHTnotes.pdf)
+
+## Finite computation of the first distinguishing groups
+
+An explicit compact model over \(\mathbb Q\) makes the degree bound effective. Form the polynomial map on \(S(W)\) whose coordinates are the real and imaginary parts of the traces of all words in \(A_1,\ldots,A_k\) of length at most \(2n^2\). It separates simultaneous unitary orbits, as follows. In \(M_n(\mathbb C)\) the complex span of words of length at most \(L=n^2-1\), including the identity, is already the full generated unital algebra: each strict inclusion increases dimension by at least one, and equality of successive spans makes the span invariant under multiplying by any generator. If two tuples give equal trace data, the words of length at most \(L+1\) in the two tuples have identical Hilbert–Schmidt Gram matrices, since the generators are Hermitian. Sending each word to its counterpart therefore defines a linear isometry of their generated algebras. Applying this to a word of length at most \(L\) and its product with a generator shows that the isometry intertwines left multiplication by the generators. It fixes the identity, hence is multiplicative, preserves adjoints, and preserves the trace. In the block decomposition of a finite-dimensional complex \(C^*\)-algebra, the trace of a minimal projection in each matrix summand is the multiplicity of that summand in the defining representation. The isomorphism preserves all these multiplicities, so is implemented by a unitary between the defining representations. Compactness now makes the trace image homeomorphic to \(Q_{n,k}\).
+
+Given \(n\ge2\) and \(k<\ell\), use the contractible models above when applicable. Otherwise compute the two trace images by real quantifier elimination on the equations for \(S(W)\), followed by effective semialgebraic triangulation. This produces finite simplicial complexes of the desired homotopy types. Compute their rational Betti numbers by boundary-matrix ranks and compare them in increasing degree. In the distinct cases the first difference occurs at some \(j\le(\ell-1)n^2-1\). The displayed series through degree \(j-1\) gives the two first distinguishing rational homotopy groups. To include torsion and obtain the earliest *integral* difference, compute \(\pi_d\) of each simply connected finite complex for \(2\le d\le j\) by the algorithm of Čadek, Krčál, Matoušek, Vokřínek and Wagner and stop at the first differing abelian invariant factors. This always terminates. The construction provides a general algorithm, with explicit groups in the small examples above. A closed formula for the first distinguishing degree for all \(n,k,\ell\) remains open here. [Effective semialgebraic triangulation](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/efficient-simplicial-replacement-of-semialgebraic-sets/C32B4A3FA99FAF864D70274612ADA1C2) · [Computing homotopy groups of finite simply connected complexes](https://arxiv.org/abs/1211.3093)
