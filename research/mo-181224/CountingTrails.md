@@ -15,6 +15,8 @@ Let \(A(n)\) count all finite words on \(n\) letters, including the empty word, 
 
 The first five agree with Peter Huggins's published values. The code evaluates the sum with exact modular arithmetic. A second implementation, which enumerates digraphs and sums over loop choices separately, reproduced the first six totals. [Original question](https://mathoverflow.net/questions/181224) · [OEIS A246536](https://oeis.org/A246536) · [Counting code](trail_counts.py) · [Independent check](check_small.py)
 
+Zixuan He's December 10, 2026 preprint already gives the last-exit determinant below, an \(\exp(O(n\log n))\) algorithm for it, the asymptotic \(A(n)\sim2n(n!)^n\), and the limiting Rayleigh law for the number of unused pairs. Our refinement is to group root-of-unity assignments by the histogram of their values. This lowers the evaluation bound to \(O(4^n\operatorname{poly}(n))\). The first two sections below give the setup for that compression. [He, *Counting words without repeated bigrams*](https://doi.org/10.5281/zenodo.25030142)
+
 ## Last exits
 
 Treat the letters as vertices of the complete directed graph with loops. A nonempty word is a trail with a distinguished starting position. Fix its set of \(k\) letters and its terminal letter \(t\). If its start is \(s\), its indegrees and outdegrees obey \(\operatorname{out}-\operatorname{in}=e_s-e_t\). The last departure from each \(i\ne t\) points to a parent \(j\ne i\). The parent departures form a tree directed toward \(t\): after a last departure into any nonterminal vertex its own last departure must still lie ahead.
