@@ -1,0 +1,42 @@
+Uncovered hull: (0,1) (6,0) (7,0) (8,7) (8,8) (1,2)
+8 x 8: OPEN  11 nodes
+h=1 boxes=1 nodes=0
+h=2 boxes=2 nodes=10
+h=3 boxes=3 nodes=38
+h=4 boxes=4 nodes=101
+h=5 boxes=5 nodes=219
+h=6 boxes=6 nodes=397
+h=7 boxes=7 nodes=755
+h=8 boxes=8 nodes=1007
+h=9 boxes=9 nodes=1710
+h=10 boxes=10 nodes=2493
+h=11 boxes=11 nodes=4519
+h=12 boxes=12 nodes=5329
+h=13 boxes=13 nodes=9347
+h=14 boxes=14 nodes=11446
+h=15 boxes=15 nodes=16172
+h=16 boxes=16 nodes=21674
+h=17 boxes=17 nodes=32303
+h=18 boxes=18 nodes=40283
+h=19 boxes=19 nodes=57175
+h=20 boxes=20 nodes=71753
+h=21 boxes=21 nodes=95817
+h=22 boxes=22 nodes=122319
+h=23 boxes=23 nodes=160342
+h=24 boxes=24 nodes=195978
+h=25 boxes=25 nodes=257423
+h=26 boxes=26 nodes=313819
+h=27 boxes=27 nodes=396316
+h=28 boxes=28 nodes=480919
+h=29 boxes=29 nodes=610941
+h=30 boxes=30 nodes=713677
+h=31 boxes=31 nodes=900522
+h=32 boxes=32 nodes=1047124
+h=33 boxes=33 nodes=868343
+h=34 boxes=34 nodes=699130
+h=35 boxes=35 nodes=592072
+h=36 boxes=36 nodes=523774
+h=37 boxes=37 nodes=480470
+h=38 boxes=38 nodes=452199
+h=39 boxes=39 nodes=427776
+PASS 780 boxes, 9615692 nodes
